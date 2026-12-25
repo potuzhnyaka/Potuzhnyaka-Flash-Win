@@ -1,0 +1,50 @@
+name: Build Windows Installer & Portable
+
+on:
+  push:
+    branches: [ main, windows ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Qt6
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: '6.8.1'
+          host: 'windows'
+          target: 'desktop'
+          arch: 'win64_mingw'
+
+      - name: Configure and Build
+        run: |
+          cmake -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --config Release -j
+
+      - name: Deploy Qt DLLs and Platform-Tools
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path release_package
+          Copy-Item PotuzhnyakaFlash.exe release_package\
+          if (Test-Path platform-tools) { Copy-Item -Recurse platform-tools release_package\ }
+          windeployqt.exe --release --no-translations release_package\PotuzhnyakaFlash.exe
+
+      - name: Build Windows Installer (Inno Setup)
+        run: iscc installer.iss
+
+      - name: Upload Installer (.exe)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotuzhnyakaFlash-Installer-Windows-x64
+          path: installer_output/PotuzhnyakaFlash-Setup-v0.1.0.exe
+
+      - name: Upload Portable (.zip)
+        uses: actions/upload-artifact@v4
+        with:
+          name: PotuzhnyakaFlash-Portable-Windows-x64
+          path: release_package/

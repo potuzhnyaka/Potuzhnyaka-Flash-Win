@@ -1,0 +1,11 @@
+build/
+release_package/
+installer_output/
+
+*.exe
+*.o
+*.obj
+
+.vscode/
+.idea/
+CMakeLists.txt.user*
