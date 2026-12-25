@@ -13,13 +13,14 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Install Qt6
+            - name: Install Qt6
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.1'
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
+          install-deps: 'true'
 
       - name: Configure and Build
         run: |
