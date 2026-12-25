@@ -6,7 +6,7 @@ A lightweight, fast, and user-friendly GUI utility built with **C++** and **Qt6*
 
 ## ✨ Features
 
-* **One-Click Linux Environment Setup:** Automatically detects your package manager (`apt`, `pacman`, or `dnf`) to install `adb` & `fastboot`, and configures universal `udev` rules for major Android brands (Google, Xiaomi, Samsung, OnePlus, Motorola, Nothing, Huawei, etc.).
+configures universal `udev` rules for major Android brands (Google, Xiaomi, Samsung, OnePlus, Motorola, Nothing, Huawei, etc.).
 * **ADB Tools:** Check connected devices, reboot to Bootloader or Recovery, and flash `.zip` packages via `adb sideload`.
 * **Fastboot Flashing:** Flash `boot`, `init_boot`, `recovery`, `super`, and `vbmeta` (with `--disable-verity --disable-verification` flags) using a simple file picker.
 * **Bootloader Control:** Unlock or lock your bootloader with built-in safety confirmation prompts.
