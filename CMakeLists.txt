@@ -24,3 +24,4 @@ qt_add_resources(PotuzhnyakaFlash "resources"
 )
 
 target_link_libraries(PotuzhnyakaFlash PRIVATE Qt6::Widgets)
+target_link_libraries(PotuzhnyakaFlash PRIVATE Qt6::Widgets shell32)
