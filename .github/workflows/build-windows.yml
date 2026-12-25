@@ -13,14 +13,15 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-            - name: Install Qt6
+      - name: Install Qt6 & Native MinGW
         uses: jurplel/install-qt-action@v4
         with:
           version: '6.8.1'
           host: 'windows'
           target: 'desktop'
           arch: 'win64_mingw'
-          install-deps: 'true'
+          tools: 'tools_mingw1310,qt.tools.win64_mingw1310'
+
 
       - name: Configure and Build
         run: |
