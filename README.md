@@ -45,7 +45,7 @@ Distributed under the **Apache-2.0 License**. See the `LICENSE` file for details
 
 ## 🌐 Community & Bug Reports
 
-* **Telegram Channel:** [Join here]((https://t.me/+Mk7rCP_ytk0xN2Ji))
+* **Telegram Channel:** [Join here](https://t.me/+Mk7rCP_ytk0xN2Ji)
 * **Bug Reports & Feedback:** Reach out on Discord (`TworkerPiece`) or send a direct message via the Telegram channel.
 
 ## 🙏 Acknowledgments
