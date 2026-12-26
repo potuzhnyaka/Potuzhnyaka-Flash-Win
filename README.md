@@ -1,35 +1,53 @@
-# ⚡ Potuzhnyaka Flash (windows version)
+# ⚡ Potuzhnyaka Flash (Windows Version)
 
-A lightweight, fast, and user-friendly GUI utility built with **C++** and **Qt6** for flashing and managing Android devices via **ADB** and **Fastboot** on Linux — without memorizing long terminal commands.
-
----
+A fast, lightweight desktop app written in **C++** and **Qt6** for servicing and flashing Android phones on **Windows 10/11** via **ADB** and **Fastboot** — no manual command-line typing required.
 
 ## ✨ Features
 
-configures universal `udev` rules for major Android brands (Google, Xiaomi, Samsung, OnePlus, Motorola, Nothing, Huawei, etc.).
-* **ADB Tools:** Check connected devices, reboot to Bootloader or Recovery, and flash `.zip` packages via `adb sideload`.
-* **Fastboot Flashing:** Flash `boot`, `init_boot`, `recovery`, `super`, and `vbmeta` (with `--disable-verity --disable-verification` flags) using a simple file picker.
-* **Bootloader Control:** Unlock or lock your bootloader with built-in safety confirmation prompts.
-* **Real-Time Console & Process Control:** Live color-coded output log and a **Stop Current Command** button to safely terminate hung `fastboot` or `adb` processes.
+* **Ready Out of the Box:** Bundles official Android `platform-tools` (`adb.exe` and `fastboot.exe`), so you don't need to configure system `PATH` variables manually.
+* **ADB Management:** Detect connected devices, reboot straight into Bootloader or Recovery, and install `.zip` updates using `adb sideload`.
+* **Fastboot Partition Flashing:** Select and flash `.img` files (`boot`, `init_boot`, `recovery`, `super`, and `vbmeta` with verity/verification disabled) through a clean file dialog.
+* **Bootloader Unlock & Lock:** Safely unlock or relock your device's bootloader with built-in confirmation dialogs.
+* **Live Output & Process Control:** Color-coded real-time terminal log with an emergency **Stop Current Command** button to abort stuck operations.
 
----
+## 🚀 Quick Start
 
-## ⚠️ Disclaimer
+1. Go to the **Releases** page and download the latest Windows archive or installer.
+2. Extract the archive (or run the installer) and launch `PotuzhnyakaFlash.exe`.
+3. *(Optional)* Make sure the **Google USB Driver** (or your phone manufacturer's OEM Fastboot/ADB drivers) is installed in Windows Device Manager so your device is recognized properly.
 
-Flashing firmware images and unlocking/locking the bootloader carries inherent risks and may void your warranty or wipe all user data. **Always double-check that the `.img` files match your exact device codename.** The author (`Potuzhnyaka`) is not responsible for bricked devices or lost data.
+## 🛠 Building from Source
 
----
+### Prerequisites
+* Windows 10 or Windows 11 (64-bit)
+* **CMake** (3.16+)
+* **Qt6** (`qtbase` with MinGW or MSVC toolchain)
+* *(Optional)* **Inno Setup** if you want to package the app using `installer.iss`
+
+### Compile Steps
+
+```powershell
+git clone https://github.com
+cd Potuzhnyaka-Flash-Win
+cmake -B build -DCMAKE_BUILD_TYPE=Release
+cmake --build build --config Release
+```
+
+Make sure the `platform-tools` folder and required Qt6 DLLs (via `windeployqt`) are placed alongside the compiled executable.
+
+## ⚠ Disclaimer
+
+Modifying partitions or changing bootloader states carries inherent risks, including permanent data loss or bricking your device, and may void your warranty. **Verify that every `.img` file matches your exact device model and codename before flashing.** The developer is not liable for any damage caused by improper use.
 
 ## 📄 License
 
-This project is licensed under the **MIT License** — feel free to use, modify, and distribute it.
+Distributed under the **Apache-2.0 License**. See the `LICENSE` file for details.
+
+## 🌐 Community & Bug Reports
+
+* **Telegram Channel:** [Join here](https://t.me)
+* **Bug Reports & Feedback:** Reach out on Discord (`TworkerPiece`) or send a direct message via the Telegram channel.
 
 ## 🙏 Acknowledgments
 
-* Built with architecture, C++/Qt6 implementation, and documentation assistance from **Gemini (Google)**.
-##🌐 My telegram channel
-```https://t.me/+Mk7rCP_ytk0xN2Ji```
-## ⚠️Bug report
-My discord
-  ```TworkerPiece```
-  or my tg channel private message
+* Built with architecture, C++/Qt6 code, and documentation assistance from **Gemini (Google)**.
